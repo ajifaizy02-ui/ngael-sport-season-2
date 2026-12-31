@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#083b5b">
   <meta name="description" content="Aplikasi operasional Ngael Sport Season 2">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./assets/icon-192.png">
-  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
   <title>Ngael Sport Season 2 — Management</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,9 +71,14 @@
     }
     .brand{display:flex;align-items:center;gap:13px}
     .brand-mark{
-      width:48px;height:48px;border:1px solid var(--gold);
-      border-radius:15px;display:grid;place-items:center;
-      color:var(--gold2);font:800 18px Manrope;letter-spacing:-2px
+      width:48px;
+      height:48px;
+      object-fit:contain;
+      display:block;
+      border:0;
+      border-radius:0;
+      background:transparent;
+      flex:0 0 auto;
     }
     .brand-name{font:800 16px Manrope;letter-spacing:1.8px}
     .brand-sub{font-size:10px;letter-spacing:2.2px;color:#b9dce8;margin-top:4px}
@@ -248,7 +253,7 @@
   <section id="loginScreen" class="login-wrap">
     <div class="login-art">
       <div class="brand">
-        <div class="brand-mark">NS</div>
+        <img class="brand-mark" src="./logo-original.webp" alt="Logo Ngael Sport">
         <div>
           <div class="brand-name">NGAEL SPORT</div>
           <div class="brand-sub">FISHING COMMUNITY</div>
@@ -267,7 +272,7 @@
     <div class="login-panel">
       <form class="login-card" id="loginForm">
         <div class="brand" style="margin-bottom:28px">
-          <div class="brand-mark" style="background:var(--navy)">NS</div>
+          <img class="brand-mark" src="./logo-original.webp" alt="Logo Ngael Sport">
           <div>
             <div class="brand-name" style="color:var(--navy)">NGAEL SPORT</div>
             <div class="brand-sub" style="color:#71817b">MANAGEMENT PORTAL</div>
@@ -293,7 +298,7 @@
     <aside class="sidebar">
       <div class="side-brand">
         <div class="brand">
-          <div class="brand-mark">NS</div>
+         <img class="brand-mark" src="./logo-original.webp" alt="Logo Ngael Sport">
           <div>
             <div class="brand-name">NGAEL SPORT</div>
             <div class="brand-sub">SEASON 02 MANAGEMENT</div>
