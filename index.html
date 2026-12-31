@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#083b5b">
+  <meta name="description" content="Aplikasi operasional Ngael Sport Season 2">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <title>Ngael Sport Season 2 — Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --navy:#083b5b;
+      --navy2:#0b5273;
+      --green:#087f9c;
+      --green2:#0b9fba;
+      --gold:#e4b95e;
+      --gold2:#f6d98e;
+      --paper:#eaf5fa;
+      --ink:#123449;
+      --muted:#648092;
+      --line:#d5e7ef;
+      --white:#fff;
+      --red:#b94c48;
+      --shadow:0 14px 40px rgba(5,45,68,.12);
+    }
+
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .hidden{display:none!important}
+
+    .login-wrap{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      background:var(--navy)
+    }
+    .login-art{
+      padding:7vw;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      color:#fff;
+      background:
+        radial-gradient(circle at 20% 15%,#1b9cbb 0,transparent 38%),
+        radial-gradient(circle at 85% 85%,#0b789e 0,transparent 35%),
+        linear-gradient(145deg,#062e4b,#0b5273 65%,#087f9c);
+      position:relative;
+      overflow:hidden
+    }
+    .login-art:after{
+      content:'';
+      position:absolute;
+      width:540px;
+      height:540px;
+      border:1px solid #f6d98e33;
+      border-radius:50%;
+      right:-150px;
+      bottom:-230px;
+      box-shadow:0 0 0 45px #f6d98e0b,0 0 0 90px #f6d98e08
+    }
+    .brand{display:flex;align-items:center;gap:13px}
+    .brand-mark{
+      width:48px;height:48px;border:1px solid var(--gold);
+      border-radius:15px;display:grid;place-items:center;
+      color:var(--gold2);font:800 18px Manrope;letter-spacing:-2px
+    }
+    .brand-name{font:800 16px Manrope;letter-spacing:1.8px}
+    .brand-sub{font-size:10px;letter-spacing:2.2px;color:#b9dce8;margin-top:4px}
+    .hero-copy{max-width:570px;z-index:1}
+    .eyebrow{color:var(--gold2);font-size:11px;letter-spacing:3px;font-weight:800}
+    .hero-copy h1{font:800 clamp(42px,5vw,72px)/1.05 Manrope;margin:20px 0}
+    .hero-copy p{color:#d0e5ed;line-height:1.8;max-width:470px}
+    .login-foot{font-size:11px;color:#a7c8d5;letter-spacing:1px;z-index:1}
+    .login-panel{display:flex;align-items:center;justify-content:center;padding:32px;background:#f0f8fb}
+    .login-card{width:min(420px,100%);background:#fff;padding:38px;border-radius:24px;box-shadow:var(--shadow)}
+    .login-card h2{font:800 27px Manrope;margin:0 0 8px}
+    .login-card>p{color:var(--muted);font-size:13px;margin:0 0 28px}
+
+    .field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+    .field label{font-size:12px;font-weight:700;color:#35566a}
+    .field input,.field select,.field textarea{
+      width:100%;border:1px solid #d4e5ed;border-radius:11px;
+      padding:12px 13px;background:#fbfdfe;outline:none;color:var(--ink)
+    }
+    .field input:focus,.field select:focus,.field textarea:focus{
+      border-color:var(--green2);box-shadow:0 0 0 3px #0b9fba1a
+    }
+    .field textarea{min-height:75px;resize:vertical}
+
+    .btn{
+      border:0;border-radius:11px;padding:11px 16px;font-weight:700;
+      font-size:13px;display:inline-flex;align-items:center;
+      justify-content:center;gap:8px;transition:.18s
+    }
+    .btn:disabled{opacity:.55;cursor:wait}
+    .btn-primary{background:var(--green);color:#fff}
+    .btn-primary:hover{background:var(--green2)}
+    .btn-gold{background:var(--gold);color:#172820}
+    .btn-soft{background:#e5f2f7;color:#15516b}
+    .btn-danger{background:#fff0ee;color:var(--red)}
+    .btn-dark{background:var(--navy);color:#fff}
+    .btn-block{width:100%}
+    .muted{color:var(--muted)}
+    .small{font-size:11px}
+    .error{color:var(--red);font-size:12px;margin-top:12px;min-height:16px}
+
+    .app{min-height:100vh;display:grid;grid-template-columns:258px 1fr}
+    .sidebar{
+      background:linear-gradient(180deg,#083b5b,#0b5273);
+      color:#d8edf4;padding:25px 17px;display:flex;
+      flex-direction:column;min-height:100vh;position:sticky;
+      top:0;height:100vh
+    }
+    .side-brand{padding:4px 10px 28px;border-bottom:1px solid #ffffff25}
+    .side-brand .brand-mark{width:42px;height:42px}
+    .side-label{font-size:9px;letter-spacing:2px;color:#9bc5d5;font-weight:800;margin:25px 11px 10px}
+    .nav{display:grid;gap:5px}
+    .nav button{
+      background:transparent;border:0;color:#c0dbe5;text-align:left;
+      padding:12px 13px;border-radius:10px;font-size:13px;
+      font-weight:600;display:flex;align-items:center;gap:12px
+    }
+    .nav button:hover,.nav button.active{background:#ffffff18;color:#fff}
+    .nav button.active{box-shadow:inset 3px 0 var(--gold)}
+    .nav-ico{width:18px;text-align:center;color:var(--gold2)}
+    .side-bottom{margin-top:auto;padding:17px 9px 0;border-top:1px solid #ffffff25}
+    .user-chip{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+    .avatar{
+      width:35px;height:35px;border-radius:12px;background:#147b99;
+      color:var(--gold2);display:grid;place-items:center;font-weight:800
+    }
+    .user-name{font-size:12px;font-weight:700;color:#fff}
+    .user-role{font-size:10px;color:#b6d5e0;margin-top:3px}
+
+    .main{min-width:0}
+    .topbar{
+      height:76px;background:#fff;border-bottom:1px solid var(--line);
+      display:flex;align-items:center;justify-content:space-between;
+      padding:0 34px;position:sticky;top:0;z-index:5
+    }
+    .crumb{font:800 16px Manrope}
+    .top-right{display:flex;align-items:center;gap:12px}
+    .live-dot{width:7px;height:7px;border-radius:50%;background:#4b9a70;display:inline-block;margin-right:6px}
+    .content{padding:30px 34px 55px;max-width:1500px;margin:auto}
+    .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:25px}
+    .page-head h1{font:800 25px Manrope;margin:0 0 6px}
+    .page-head p{font-size:12px;color:var(--muted);margin:0}
+
+    .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}
+    .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 19px;min-width:0}
+    .stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;font-weight:700}
+    .stat-icon{color:var(--gold);font-size:18px}
+    .stat-value{font:800 25px Manrope;margin:13px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .stat-note{font-size:10px;color:#8aa5b3}
+
+    .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px;margin-bottom:18px}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+    .panel-head h3{font:800 15px Manrope;margin:0}
+    .panel-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+    .span-2{grid-column:span 2}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
+    .search{flex:1;min-width:190px}
+    .search input{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;outline:none}
+
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+    table{border-collapse:collapse;width:100%;min-width:680px}
+    th{background:#edf6fa;color:#648092;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.7px;padding:12px 14px}
+    td{padding:13px 14px;border-top:1px solid #edf3f6;font-size:12px;vertical-align:middle}
+    td strong{font-weight:700}
+    .table-action{border:0;background:#e5f2f7;color:#08718d;padding:7px 10px;border-radius:8px;font-size:11px;font-weight:700}
+    .status{display:inline-flex;padding:5px 8px;border-radius:30px;font-size:9px;font-weight:800;letter-spacing:.3px;background:#e5f2f7;color:#476a7b}
+    .status.lunas,.status.aktif{background:#e5f4e9;color:#287447}
+    .status.dp{background:#fff4dc;color:#8b641b}
+    .status.belum-bayar,.status.menunggu-pembayaran{background:#fff0e9;color:#a85a36}
+    .status.nonaktif{background:#f0f1ef;color:#7b8580}
+    .empty{padding:35px;text-align:center;color:#879eaa;font-size:12px}
+    .notice{padding:12px 14px;background:#eaf6fb;border:1px solid #cde6f0;color:#37677d;border-radius:10px;font-size:11px;line-height:1.6;margin-bottom:15px}
+    .promo-box{border:1px solid var(--line);padding:13px;border-radius:11px;margin:8px 0;display:flex;justify-content:space-between;gap:10px}
+    .promo-box b{font-size:12px}
+    .promo-box small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+    .promo-value{font-weight:800;color:var(--green);white-space:nowrap}
+    .toast{position:fixed;right:22px;bottom:22px;background:var(--navy);color:#fff;padding:13px 17px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;z-index:30;max-width:360px}
+    .toast.bad{background:#873e39}
+    .modal-back{position:fixed;inset:0;background:#062e4b99;display:grid;place-items:center;padding:18px;z-index:20}
+    .modal{width:min(680px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:23px;box-shadow:var(--shadow)}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+    .modal-head h3{font:800 17px Manrope;margin:0}
+    .close{border:0;background:#eaf3f7;border-radius:9px;width:32px;height:32px;font-size:18px}
+    .detail-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .detail-item{background:#f0f7fa;padding:12px;border-radius:10px}
+    .detail-item small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+    .detail-item b{font-size:12px;overflow-wrap:anywhere}
+    .ticket-list{display:grid;gap:8px;margin-top:12px}
+    .ticket-row{border:1px solid var(--line);padding:12px;border-radius:10px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+    .ticket-row small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+    .spinner{width:15px;height:15px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .scanner-wrap{max-width:620px;margin:0 auto}.scanner-video{width:100%;max-width:520px;margin:14px auto;border-radius:14px;overflow:hidden;background:#071d2a;min-height:220px}.scan-result{padding:15px;border-radius:12px;background:#eef7fb;margin-top:12px;white-space:pre-wrap;font-weight:700}
+    @media(max-width:1050px){
+      .app{grid-template-columns:215px 1fr}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .content{padding:25px 22px}
+      .topbar{padding:0 22px}
+    }
+    @media(max-width:720px){
+      .login-wrap{grid-template-columns:1fr}
+      .login-art{display:none}
+      .login-panel{min-height:100vh;padding:20px}
+      .app{display:block}
+      .sidebar{position:fixed;z-index:10;left:0;right:0;bottom:0;top:auto;width:100%;height:auto;min-height:0;padding:7px 8px calc(7px + env(safe-area-inset-bottom));display:block}
+      .side-brand,.side-label,.side-bottom{display:none}
+      .nav{display:flex;justify-content:space-around;gap:2px}
+      .nav button{padding:9px 7px;display:flex;flex-direction:column;gap:3px;font-size:9px;flex:1;text-align:center}
+      .nav-ico{font-size:16px}
+      .main{padding-bottom:70px}
+      .topbar{height:60px;padding:0 16px}
+      .content{padding:21px 14px 30px}
+      .cards{gap:9px}
+      .stat{padding:14px}
+      .stat-value{font-size:20px}
+      .grid-2,.grid-3{grid-template-columns:1fr}
+      .page-head{align-items:flex-start;flex-direction:column}
+      .form-grid{grid-template-columns:1fr}
+      .span-2{grid-column:auto}
+      .panel{padding:16px}
+      .detail-list{grid-template-columns:1fr 1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <section id="loginScreen" class="login-wrap">
+    <div class="login-art">
+      <div class="brand">
+        <div class="brand-mark">NS</div>
+        <div>
+          <div class="brand-name">NGAEL SPORT</div>
+          <div class="brand-sub">FISHING COMMUNITY</div>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <div class="eyebrow">SEASON 02 · EVENT MANAGEMENT</div>
+        <h1>One community.<br>One passion.</h1>
+        <p>Portal manajemen pendaftaran, transaksi, pembayaran, promo, dan tiket resmi Ngael Sport Season 2.</p>
+      </div>
+
+      <div class="login-foot">© NGAEL SPORT · SEASON 2</div>
+    </div>
+
+    <div class="login-panel">
+      <form class="login-card" id="loginForm">
+        <div class="brand" style="margin-bottom:28px">
+          <div class="brand-mark" style="background:var(--navy)">NS</div>
+          <div>
+            <div class="brand-name" style="color:var(--navy)">NGAEL SPORT</div>
+            <div class="brand-sub" style="color:#71817b">MANAGEMENT PORTAL</div>
+          </div>
+        </div>
+
+        <h2>Selamat datang</h2>
+        <p>Masuk menggunakan PIN admin untuk melanjutkan.</p>
+
+        <div class="field">
+          <label>PIN ADMIN</label>
+          <input id="loginPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan PIN admin" required>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="loginBtn" type="submit">Masuk ke Dashboard <span>→</span></button>
+        <div id="loginError" class="error"></div>
+        <div class="small muted" style="margin-top:20px;line-height:1.6">Akses hanya untuk petugas dan pengelola yang terdaftar.</div>
+      </form>
+    </div>
+  </section>
+
+  <section id="appScreen" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="brand">
+          <div class="brand-mark">NS</div>
+          <div>
+            <div class="brand-name">NGAEL SPORT</div>
+            <div class="brand-sub">SEASON 02 MANAGEMENT</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-label">MENU UTAMA</div>
+
+      <nav class="nav" id="mainNav">
+        <button class="active" data-page="dashboard"><span class="nav-ico">▦</span>Dashboard</button>
+        <button data-page="scanner"><span class="nav-ico">▣</span>Scanner</button>
+        <button data-page="registration"><span class="nav-ico">＋</span>Pendaftaran</button>
+        <button data-page="participants"><span class="nav-ico">♙</span>Peserta</button>
+        <button data-page="payments"><span class="nav-ico">◇</span>Pembayaran</button>
+        <button data-page="promos"><span class="nav-ico">％</span>Promo</button>
+        <button data-page="settings"><span class="nav-ico">⚙</span>Pengaturan</button>
+        <button data-page="admins"><span class="nav-ico">♧</span>Admin</button>
+      </nav>
+
+      <div class="side-bottom">
+        <div class="user-chip">
+          <div class="avatar" id="userAvatar">A</div>
+          <div>
+            <div class="user-name" id="userName">Admin</div>
+            <div class="user-role" id="userRole">ADMIN</div>
+          </div>
+        </div>
+        <button class="btn btn-soft btn-block" id="logoutBtn">Keluar</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb" id="topTitle">Dashboard</div>
+        <div class="top-right">
+          <span class="small muted"><i class="live-dot"></i>Terhubung ke database</span>
+        </div>
+      </header>
+      <div class="content" id="pageContent"></div>
+    </main>
+  </section>
+
+  <div id="modalRoot"></div>
+  <div id="toast" class="toast hidden"></div>
+
+<script>
+'use strict';
+
+const DEFAULT_SETTINGS = {
+  TICKET_PRICE:150000,
+  TICKET_QUOTA:800,
+  MIN_DP:0,
+  DEADLINE:'',
+  EVENT_NAME:'Ngael Sport Season 2',
+  EVENT_DATE:'',
+  EVENT_LOCATION:'Pelabuhan BUMD Air Putih, Bengkalis'
+};
+
+const state = {
+  token:null,
+  admin:null,
+  page:'dashboard',
+  participants:[],
+  transactions:[],
+  promos:[],
+  registrationPromos:[],
+  settings:{...DEFAULT_SETTINGS},
+  busy:false,
+  scanner:null,
+  scanBusy:false
+};
+
+const $ = id => document.getElementById(id);
+const money = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g,c => ({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+}[c]));
+const role = () => state.admin?.role || '';
+const can = roles => roles.includes(role());
+
+function normalizeSettings(value) {
+  const source = value && typeof value === 'object' ? value : {};
+  return {...DEFAULT_SETTINGS,...source};
+}
+
+function toast(message,bad=false) {
+  const el = $('toast');
+  el.textContent = message;
+  el.classList.remove('hidden','bad');
+  if (bad) el.classList.add('bad');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.add('hidden'),3600);
+}
+
+function setBusy(btn,busy,label) {
+  if (!btn) return;
+  btn.disabled = busy;
+  btn.dataset.old = btn.dataset.old || btn.innerHTML;
+  btn.innerHTML = busy
+    ? '<span class="spinner"></span> Memproses…'
+    : (label || btn.dataset.old);
+}
+
+const PWA_API_URL = 'GANTI_DENGAN_URL_CLOUDFLARE_WORKER';
+
+async function rpc(method,...args) {
+  if (!PWA_API_URL || PWA_API_URL.includes('GANTI_DENGAN')) {
+    throw new Error('URL Cloudflare Worker belum dipasang pada konfigurasi aplikasi.');
+  }
+  let response;
+  try {
+    response = await fetch(PWA_API_URL, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({method,args})
+    });
+  } catch (e) {
+    throw new Error('Tidak dapat terhubung ke server. Periksa koneksi internet.');
+  }
+  let result;
+  try { result = await response.json(); }
+  catch (e) { throw new Error('Respons server tidak valid. Periksa konfigurasi Worker dan Apps Script.'); }
+  if (!response.ok || !result || result.success !== true) {
+    throw new Error(result?.message || 'Permintaan ke server gagal.');
+  }
+  return result.data;
+}
+
+async function call(method,...args) {
+  return await rpc(method,...args);
+}
+
+function showLogin() {
+  $('loginScreen').classList.remove('hidden');
+  $('appScreen').classList.add('hidden');
+  $('loginPin').value = '';
+}
+
+function showApp() {
+  $('loginScreen').classList.add('hidden');
+  $('appScreen').classList.remove('hidden');
+
+  $('userName').textContent = state.admin.name || state.admin.username;
+  $('userRole').textContent = state.admin.role;
+  $('userAvatar').textContent = (state.admin.name || 'A').charAt(0).toUpperCase();
+
+  const access = {
+    dashboard:['SUPER_ADMIN','ADMIN','REGISTRASI','KEUANGAN','CHECKIN'],
+    scanner:['SUPER_ADMIN','ADMIN','CHECKIN'],
+    registration:['SUPER_ADMIN','ADMIN','REGISTRASI'],
+    participants:['SUPER_ADMIN','ADMIN','REGISTRASI','KEUANGAN'],
+    payments:['SUPER_ADMIN','ADMIN','KEUANGAN'],
+    promos:['SUPER_ADMIN','ADMIN','KEUANGAN'],
+    settings:['SUPER_ADMIN','ADMIN','REGISTRASI','KEUANGAN','CHECKIN'],
+    admins:['SUPER_ADMIN']
+  };
+
+  document.querySelectorAll('#mainNav button[data-page]').forEach(b => {
+    b.classList.toggle('hidden',!access[b.dataset.page]?.includes(role()));
+  });
+}
+
+$('loginForm').addEventListener('submit',async e => {
+  e.preventDefault();
+  const btn = $('loginBtn');
+  $('loginError').textContent = '';
+  setBusy(btn,true);
+
+  try {
+    const r = await call('login',$('loginPin').value);
+    state.token = r.token || r.session;
+    state.admin = r.admin;
+    showApp();
+    await navigate('dashboard');
+  } catch(err) {
+    $('loginError').textContent = err.message;
+  } finally {
+    setBusy(btn,false,'Masuk ke Dashboard →');
+  }
+});
+
+$('logoutBtn').addEventListener('click',async () => {
+  await stopScanner();
+  try {
+    await call('logout',state.token);
+  } catch(e) {}
+
+  state.token = null;
+  state.admin = null;
+  state.settings = {...DEFAULT_SETTINGS};
+  showLogin();
+});
+
+$('mainNav').addEventListener('click',e => {
+  const b = e.target.closest('button[data-page]');
+  if (b) navigate(b.dataset.page);
+});
+
+const pageTitles = {
+  dashboard:'Dashboard',
+  scanner:'QR Scanner / Check-in',
+  registration:'Pendaftaran Baru',
+  participants:'Manajemen Peserta',
+  payments:'Pembayaran',
+  promos:'Promo Engine',
+  settings:'Pengaturan Event',
+  admins:'Manajemen Admin'
+};
+
+async function navigate(page) {
+  state.page = page;
+
+  document.querySelectorAll('#mainNav button').forEach(b => {
+    b.classList.toggle('active',b.dataset.page === page);
+  });
+
+  $('topTitle').textContent = pageTitles[page] || page;
+
+  const root = $('pageContent');
+  root.innerHTML = '<div class="panel empty"><span class="spinner" style="border-color:#d5e7ef;border-top-color:#0b9fba;display:inline-block"></span><div style="margin-top:10px">Memuat data…</div></div>';
+
+  try {
+    if (page === 'dashboard') {
+      await renderDashboard();
+    } else if (page === 'scanner') {
+      renderScanner();
+    } else if (page === 'registration') {
+      state.settings = normalizeSettings(await call('getSettings',state.token));
+      state.registrationPromos = await call('listActivePromos',state.token);
+      renderRegistration();
+    } else if (page === 'participants') {
+      await renderParticipants();
+    } else if (page === 'payments') {
+      await renderPayments();
+    } else if (page === 'promos') {
+      await renderPromos();
+    } else if (page === 'settings') {
+      await renderSettings();
+    } else if (page === 'admins') {
+      await renderAdmins();
+    }
+  } catch(err) {
+    root.innerHTML = `<div class="panel"><b>Data tidak dapat dimuat</b><p class="muted small">${esc(err.message)}</p><button class="btn btn-soft" onclick="navigate('${page}')">Coba lagi</button></div>`;
+  }
+}
+
+function stat(label,value,note,icon) {
+  return `<div class="stat"><div class="stat-top"><span>${label}</span><span class="stat-icon">${icon}</span></div><div class="stat-value">${value}</div><div class="stat-note">${note || ''}</div></div>`;
+}
+
+async function renderDashboard() {
+  const d = await call('dashboard',state.token);
+
+  $('pageContent').innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>Ringkasan event</h1>
+        <p>Pantau aktivitas pendaftaran dan operasional Ngael Sport Season 2.</p>
+      </div>
+      <button class="btn btn-soft" onclick="navigate('dashboard')">↻ Perbarui</button>
+    </div>
+
+    <div class="cards">
+      ${stat('Total peserta',d.participants,'Pemesan terdaftar','♙')}
+      ${stat('Total tiket',d.tickets,'Tiket terbit','▣')}
+      ${stat('Total transaksi',d.transactions,'Seluruh transaksi','▤')}
+      ${stat('Tiket check-in',d.checkedIn,'Sudah hadir','✓')}
+      ${stat('Transaksi lunas',d.paid,'Status LUNAS','●')}
+      ${stat('Transaksi DP',d.dp,'Pembayaran sebagian','◷')}
+      ${stat('Belum bayar',d.unpaid,'Menunggu pembayaran','○')}
+      ${stat('Total uang masuk',money(d.revenue),'Akumulasi pembayaran','◇')}
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Rekap pembayaran</h3><p>Posisi keuangan transaksi saat ini.</p></div>
+        </div>
+        <div class="detail-list">
+          <div class="detail-item"><small>Total uang masuk</small><b>${money(d.revenue)}</b></div>
+          <div class="detail-item"><small>Sisa tagihan</small><b>${money(d.outstanding)}</b></div>
+          <div class="detail-item"><small>Belum check-in</small><b>${Math.max(0,d.tickets-d.checkedIn)} tiket</b></div>
+          <div class="detail-item"><small>Sudah check-in</small><b>${d.checkedIn} tiket</b></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Akses cepat</h3><p>Pilih aktivitas yang ingin dikerjakan.</p></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" onclick="navigate('registration')">＋ Pendaftaran</button>
+          <button class="btn btn-soft" onclick="navigate('participants')">Cari peserta</button>
+          <button class="btn btn-soft" onclick="navigate('payments')">Catat pembayaran</button>
+        </div>
+        <div class="notice" style="margin-top:16px;margin-bottom:0">
+          E-ticket hanya dapat diterbitkan setelah status transaksi LUNAS. Validasi QR dan check-in tetap dilakukan oleh backend MASTER melalui scanner.
+        </div>
+      </div>
+    </div>`;
+}
+
+/* QR SCANNER / CHECK-IN — tetap dalam satu aplikasi */
+function renderScanner() {
+  $('pageContent').innerHTML = `
+    <div class="page-head"><div><h1>QR Scanner</h1><p>Scan QR e-ticket peserta untuk validasi dan check-in.</p></div></div>
+    <div class="panel scanner-wrap">
+      <div class="notice">Check-in hanya berhasil untuk tiket aktif dengan pembayaran LUNAS. QR yang sudah digunakan akan ditolak oleh backend.</div>
+      <div id="qrReader" class="scanner-video"></div>
+      <div class="actions">
+        <button class="btn btn-primary" id="startScannerBtn" onclick="startScanner()">Aktifkan Kamera</button>
+        <button class="btn btn-soft" id="stopScannerBtn" onclick="stopScanner()" disabled>Matikan Kamera</button>
+      </div>
+      <div class="field" style="margin-top:18px"><label>Check-in manual (isi token QR)</label><input id="manualQrInput" autocomplete="off" placeholder="Tempel / ketik token QR"></div>
+      <button class="btn btn-soft" onclick="manualCheckin()">Proses QR Manual</button>
+      <div id="scanResult" class="scan-result hidden"></div>
+    </div>`;
+}
+
+async function startScanner() {
+  if (state.scanner) return;
+  if (!window.Html5Qrcode) { toast('Library kamera tidak termuat. Periksa koneksi internet.',true); return; }
+  try {
+    state.scanner = new Html5Qrcode('qrReader');
+    const cameras = await Html5Qrcode.getCameras();
+    if (!cameras.length) throw new Error('Kamera tidak ditemukan.');
+    const camera = cameras.find(x => /back|rear|environment|belakang/i.test(x.label)) || cameras[0];
+    await state.scanner.start({deviceId:{exact:camera.id}},{fps:10,qrbox:{width:230,height:230},aspectRatio:1},decoded => {
+      if (!state.scanBusy) processCheckin(decoded);
+    },()=>{});
+    $('startScannerBtn').disabled = true;
+    $('stopScannerBtn').disabled = false;
+    toast('Kamera aktif. Arahkan ke QR e-ticket.');
+  } catch (e) {
+    await stopScanner();
+    toast('Gagal membuka kamera: '+e.message,true);
+  }
+}
+
+async function stopScanner() {
+  if (state.scanner) {
+    try { if (state.scanner.isScanning) await state.scanner.stop(); } catch(e) {}
+    try { state.scanner.clear(); } catch(e) {}
+  }
+  state.scanner = null;
+  if ($('startScannerBtn')) $('startScannerBtn').disabled = false;
+  if ($('stopScannerBtn')) $('stopScannerBtn').disabled = true;
+}
+
+async function processCheckin(qr) {
+  state.scanBusy = true;
+  const out = $('scanResult');
+  if (out) { out.classList.remove('hidden'); out.textContent = 'Memvalidasi QR…'; }
+  try {
+    const r = await call('checkIn',state.token,qr);
+    if (out) {
+      out.textContent = (r.success ? '✓ ' : '✕ ') + (r.message || 'Selesai') + (r.name ? '\\nNama: '+r.name : '') + (r.id ? '\\nID peserta: '+r.id : '');
+      out.style.background = r.success ? '#e7f7ed' : '#fff0f0';
+    }
+    toast(r.message || (r.success ? 'Check-in berhasil.' : 'Check-in ditolak.'),!r.success);
+  } catch(e) {
+    if (out) { out.textContent = '✕ '+e.message; out.style.background = '#fff0f0'; }
+    toast(e.message,true);
+  } finally {
+    await stopScanner();
+    state.scanBusy = false;
+  }
+}
+
+async function manualCheckin() {
+  const value = $('manualQrInput')?.value.trim();
+  if (!value) { toast('Masukkan token QR terlebih dahulu.',true); return; }
+  await processCheckin(value);
+}
+
+/* PENDAFTARAN */
+
+function renderRegistration() {
+  const price = Number(state.settings.TICKET_PRICE || 150000);
+  const promos = state.registrationPromos || [];
+
+  $('pageContent').innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>Pendaftaran peserta</h1>
+        <p>Input pesanan setelah pembayaran dikonfirmasi peserta.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Data pemesan</h3><p>Masukkan data peserta dan jumlah tiket berbayar.</p></div>
+        </div>
+
+        <form id="registerForm">
+          <div class="field">
+            <label>Nama pemesan *</label>
+            <input name="name" maxlength="100" required placeholder="Nama lengkap">
+          </div>
+
+          <div class="field">
+            <label>Nomor WhatsApp *</label>
+            <input name="phone" required inputmode="tel" placeholder="08xxxxxxxxxx">
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Jumlah tiket berbayar *</label>
+              <input name="quantity" id="regQty" type="number" min="1" max="100" value="1" required>
+            </div>
+
+            <div class="field">
+              <label>Pilih promo</label>
+              <select name="promoCode" id="regPromo">
+                <option value="">Tanpa promo</option>
+                ${promos.map(p => `
+                  <option value="${esc(p.code)}">${esc(p.name)} — ${esc(p.code)}</option>
+                `).join('')}
+              </select>
+              ${promos.length ? '' : '<small class="muted">Belum ada promo aktif di database.</small>'}
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Catatan (opsional)</label>
+            <textarea name="note" placeholder="Catatan tambahan"></textarea>
+          </div>
+
+          <div class="panel" style="background:#f0f7fa;margin-bottom:16px">
+            <label style="display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:700">
+              <input type="checkbox" id="confirmPaid" style="width:18px;height:18px">
+              Konfirmasi pembayaran sudah diterima (LUNAS)
+            </label>
+
+            <div id="paidOptions" style="display:none;margin-top:14px">
+              <div class="field">
+                <label>Metode pembayaran *</label>
+                <select id="paymentMethod">
+                  <option value="TRANSFER">TRANSFER</option>
+                  <option value="TUNAI">TUNAI / CASH</option>
+                  <option value="QRIS">QRIS</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Referensi pembayaran</label>
+                <input id="paymentReference" placeholder="Nomor referensi / bukti transfer">
+              </div>
+
+              <small class="muted">Jika dicentang, pembayaran penuh akan otomatis dicatat dan tiket langsung diaktifkan.</small>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="registerBtn">Buat pendaftaran →</button>
+        </form>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-head">
+            <div><h3>Preview transaksi</h3><p>Perhitungan langsung dari backend.</p></div>
+          </div>
+
+          <div class="detail-item"><small>Harga satu tiket</small><b>${money(price)}</b></div>
+          <div class="detail-item" style="margin-top:10px"><small>Tiket berbayar</small><b id="paidQtyDisplay">1 tiket</b></div>
+          <div class="detail-item" style="margin-top:10px"><small>Tiket gratis</small><b id="freeQtyDisplay">0 tiket</b></div>
+          <div class="detail-item" style="margin-top:10px"><small>Total tiket diterbitkan</small><b id="issuedQtyDisplay">1 tiket</b></div>
+          <div class="detail-item" style="margin-top:10px"><small>Subtotal</small><b id="subtotalDisplay">${money(price)}</b></div>
+          <div class="detail-item" style="margin-top:10px"><small>Diskon promo</small><b id="discountDisplay">${money(0)}</b></div>
+
+          <div class="detail-item" style="margin-top:16px;padding:16px;background:#eaf6fb;border-radius:12px">
+            <small>Total yang harus dibayar</small>
+            <b id="finalDisplay" style="font-size:25px;color:#087f9c">${money(price)}</b>
+          </div>
+
+          <div id="previewMessage" class="notice" style="margin-top:14px;margin-bottom:0">
+            Pilih promo untuk melihat potongan harga.
+          </div>
+        </div>
+
+        <div id="registrationResult"></div>
+      </div>
+    </div>`;
+
+  let previewSequence = 0;
+  let previewTimer = null;
+
+  async function updatePreview() {
+    const sequence = ++previewSequence;
+    const qty = Math.max(1,Number($('regQty').value) || 1);
+    const code = $('regPromo').value;
+
+    $('paidQtyDisplay').textContent = qty + ' tiket';
+    $('previewMessage').textContent = 'Menghitung harga...';
+
+    try {
+      const r = await call('getPromoPreview',state.token,qty,code);
+
+      if (sequence !== previewSequence) return;
+
+      $('paidQtyDisplay').textContent = r.paidQuantity + ' tiket';
+      $('freeQtyDisplay').textContent = r.freeQuantity + ' tiket';
+      $('issuedQtyDisplay').textContent = r.issuedQuantity + ' tiket';
+      $('subtotalDisplay').textContent = money(r.subtotal);
+      $('discountDisplay').textContent = '- ' + money(r.discount);
+      $('finalDisplay').textContent = money(r.total);
+
+      if (r.freeQuantity > 0) {
+        $('previewMessage').textContent =
+          'Promo ' + r.promoName + ': ' +
+          r.paidQuantity + ' tiket berbayar + ' +
+          r.freeQuantity + ' tiket gratis.';
+      } else if (r.promoName) {
+        $('previewMessage').textContent = 'Promo digunakan: ' + r.promoName;
+      } else {
+        $('previewMessage').textContent = 'Tidak ada promo yang digunakan.';
+      }
+    } catch(err) {
+      if (sequence !== previewSequence) return;
+
+      $('freeQtyDisplay').textContent = '—';
+      $('issuedQtyDisplay').textContent = '—';
+      $('discountDisplay').textContent = '—';
+      $('finalDisplay').textContent = '—';
+      $('previewMessage').textContent = err.message;
+    }
+  }
+
+  function schedulePreview() {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(updatePreview,250);
+  }
+
+  $('regQty').addEventListener('input',schedulePreview);
+  $('regPromo').addEventListener('change',updatePreview);
+
+  $('confirmPaid').addEventListener('change',e => {
+    $('paidOptions').style.display = e.target.checked ? 'block' : 'none';
+  });
+
+  updatePreview();
+
+  $('registerForm').addEventListener('submit',async e => {
+    e.preventDefault();
+
+    const f = new FormData(e.currentTarget);
+    const data = {
+      name:f.get('name'),
+      phone:f.get('phone'),
+      quantity:Number(f.get('quantity')),
+      promoCode:f.get('promoCode'),
+      note:f.get('note'),
+      confirmPaid:$('confirmPaid').checked,
+      paymentMethod:$('paymentMethod').value,
+      paymentReference:$('paymentReference').value
+    };
+
+    const btn = $('registerBtn');
+    setBusy(btn,true);
+
+    let result = null;
+
+    try {
+      result = await call('registerOrder',state.token,data);
+
+      toast(
+        result.status === 'LUNAS'
+          ? 'Pendaftaran berhasil. Pembayaran tercatat LUNAS.'
+          : 'Pendaftaran berhasil. Status BELUM BAYAR.'
+      );
+    } catch(err) {
+      toast(err.message,true);
+    } finally {
+      setBusy(btn,false,'Buat pendaftaran →');
+    }
+
+    if (!result) return;
+
+    await navigate('participants');
+    await openParticipant(result.participantId);
+  });
+}
+
+/* PESERTA */
+
+async function renderParticipants() {
+  const list = await call('listParticipants',state.token);
+  state.participants = Array.isArray(list) ? list : [];
+
+  $('pageContent').innerHTML = `
+    <div class="page-head">
+      <div><h1>Manajemen peserta</h1><p>Cari pemesan dan buka detail transaksi serta tiket.</p></div>
+      <button class="btn btn-primary" onclick="navigate('registration')">＋ Pendaftaran</button>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <div class="search"><input id="participantSearch" placeholder="Cari nama, nomor HP, atau ID peserta…"></div>
+        <span class="small muted">${state.participants.length} peserta</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Peserta</th><th>ID peserta</th><th>Tiket</th><th>Pembayaran</th><th>Sisa tagihan</th><th></th></tr></thead>
+          <tbody id="participantRows">${participantRows(state.participants)}</tbody>
+        </table>
+      </div>
+    </div>`;
+
+  $('participantSearch').addEventListener('input',e => {
+    const q = e.target.value.toLowerCase();
+    $('participantRows').innerHTML = participantRows(
+      state.participants.filter(p =>
+        [p.name,p.phone,p.id].some(v => String(v || '').toLowerCase().includes(q))
+      )
+    );
+  });
+}
+
+function participantRows(list) {
+  if (!list.length) {
+    return '<tr><td colspan="6"><div class="empty">Belum ada peserta yang cocok.</div></td></tr>';
+  }
+
+  return list.map(p => `
+    <tr>
+      <td><strong>${esc(p.name)}</strong><div class="small muted">${esc(p.phone)}</div></td>
+      <td>${esc(p.id)}</td>
+      <td>${p.ticketCount || 0}</td>
+      <td><span class="status ${String(p.payment || '').toLowerCase().replaceAll(' ','-')}">${esc(p.payment || '—')}</span></td>
+      <td>${money(p.balance)}</td>
+      <td><button class="table-action" onclick="openParticipant('${esc(p.id)}')">Detail</button></td>
+    </tr>
+  `).join('');
+}
+
+async function openParticipant(id) {
+  try {
+    const p = await call('getParticipant',state.token,id);
+
+    openModal(`
+      <div class="modal-head">
+        <div><h3>${esc(p.name)}</h3><div class="small muted">${esc(p.id)} · ${esc(p.phone)}</div></div>
+        <button class="close" onclick="closeModal()">×</button>
+      </div>
+
+      <div class="detail-list">
+        <div class="detail-item"><small>Tanggal daftar</small><b>${esc(p.date)}</b></div>
+        <div class="detail-item"><small>Status peserta</small><b>${esc(p.status)}</b></div>
+      </div>
+
+      <div class="panel-head" style="margin-top:20px"><h3>Transaksi</h3></div>
+
+      ${(p.transactions || []).map(t => `
+        <div class="ticket-row">
+          <div><b>${esc(t.transactionId)}</b><small>${t.quantity} tiket · ${money(t.total)} · ${esc(t.status)}</small></div>
+          <div class="actions">
+            <button class="table-action" onclick="downloadInvoiceJpg('${esc(t.transactionId)}')">Invoice JPG</button>
+            ${t.status === 'LUNAS' ? `<button class="table-action" onclick="downloadTicketJpgs('${esc(t.transactionId)}')">E-ticket JPG</button>` : ''}
+            <button class="table-action" onclick="showPaymentHistory('${esc(t.transactionId)}')">Riwayat bayar</button>
+          </div>
+        </div>
+      `).join('') || '<div class="empty">Belum ada transaksi.</div>'}
+
+      <div class="panel-head" style="margin-top:20px"><h3>Daftar tiket</h3></div>
+
+      <div class="ticket-list">
+        ${(p.tickets || []).map(t => `
+          <div class="ticket-row">
+            <div><b>${esc(t.ticketId)}</b><small>No. ${esc(t.number)} · ${esc(t.attendance)}</small></div>
+            <span class="status ${String(t.status).toLowerCase().replaceAll(' ','-')}">${esc(t.status)}</span>
+          </div>
+        `).join('') || '<div class="empty">Belum ada tiket.</div>'}
+      </div>
+
+      <div class="actions" style="margin-top:18px">
+        <button class="btn btn-soft" onclick="editParticipantForm('${esc(p.id)}','${esc(p.name)}','${esc(p.phone)}','${esc(p.note || '')}')">Edit data peserta</button>
+      </div>
+    `);
+  } catch(e) {
+    toast(e.message,true);
+  }
+}
+
+function editParticipantForm(id,name,phone,note) {
+  openModal(`
+    <div class="modal-head"><h3>Edit data peserta</h3><button class="close" onclick="closeModal()">×</button></div>
+    <form id="editParticipantForm">
+      <input type="hidden" name="id" value="${esc(id)}">
+      <div class="field"><label>Nama</label><input name="name" value="${esc(name)}" required></div>
+      <div class="field"><label>Nomor WhatsApp</label><input name="phone" value="${esc(phone)}" required></div>
+      <div class="field"><label>Catatan</label><textarea name="note">${esc(note)}</textarea></div>
+      <button class="btn btn-primary">Simpan perubahan</button>
+    </form>
+  `);
+
+  $('editParticipantForm').addEventListener('submit',async e => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+
+    try {
+      await call('editParticipant',state.token,Object.fromEntries(f.entries()));
+      toast('Data peserta diperbarui.');
+      closeModal();
+      navigate('participants');
+    } catch(err) {
+      toast(err.message,true);
+    }
+  });
+}
+
+/* PEMBAYARAN */
+
+function transactionField(t,keys,fallback='') {
+  for (const key of keys) {
+    if (t && t[key] !== undefined && t[key] !== null && t[key] !== '') {
+      return t[key];
+    }
+  }
+  return fallback;
+}
+
+function normalizeTransaction(t) {
+  return {
+    raw:t,
+    id:String(transactionField(t,['transactionId','transaction_id','id','trxId'],'')).trim(),
+    participantId:String(transactionField(t,['participantId','participant_id','pesertaId'],'')).trim(),
+    name:String(transactionField(t,['name','participantName','participant','nama'],'Tanpa nama')),
+    phone:String(transactionField(t,['phone','participantPhone','noHp'],'—')),
+    quantity:Number(transactionField(t,['quantity','ticketCount','qty','jumlahTiket'],0)),
+    total:Number(transactionField(t,['total','grandTotal','totalTagihan'],0)),
+    paid:Number(transactionField(t,['paid','totalPaid','dibayar'],0)),
+    balance:Number(transactionField(t,['balance','outstanding','remaining','sisaTagihan'],0)),
+    status:String(transactionField(t,['status','paymentStatus','payment'],'BELUM BAYAR'))
+  };
+}
+
+async function renderPayments() {
+  const response = await call('listTransactions',state.token);
+  const list = Array.isArray(response) ? response : [];
+
+  state.transactions = list.map(normalizeTransaction);
+  const pending = state.transactions.filter(t => t.balance > 0);
+
+  $('pageContent').innerHTML = `
+    <div class="page-head">
+      <div><h1>Pencatatan pembayaran</h1><p>Catat DP, pembayaran, dan pelunasan transaksi.</p></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Input pembayaran</h3><p>Pilih transaksi untuk melihat sisa tagihan.</p></div>
+        </div>
+
+        <form id="paymentForm">
+          <div class="field">
+            <label>Pilih transaksi *</label>
+            <select name="transactionId" id="paymentTransaction" required>
+              <option value="">Pilih transaksi</option>
+              ${pending.map(t => `
+                <option value="${esc(t.id)}">${esc(t.name)} — ${esc(t.id)} (${money(t.balance)})</option>
+              `).join('')}
+            </select>
+          </div>
+
+          <div id="paymentTransactionInfo" class="notice">Pilih transaksi untuk melihat detail tagihan.</div>
+
+          <div class="field">
+            <label>Nominal pembayaran *</label>
+            <input name="amount" type="number" min="1" required placeholder="Contoh: 50000">
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Jenis pembayaran</label>
+              <select name="kind">
+                <option>DP</option>
+                <option>PELUNASAN</option>
+                <option>PEMBAYARAN</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Metode</label>
+              <select name="method">
+                <option>TRANSFER</option>
+                <option>TUNAI</option>
+                <option>QRIS</option>
+                <option>LAINNYA</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Referensi pembayaran</label>
+            <input name="reference" placeholder="Nomor bukti / referensi">
+          </div>
+
+          <div class="field">
+            <label>Catatan</label>
+            <textarea name="note"></textarea>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="paymentBtn">Simpan pembayaran</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div><h3>Transaksi dengan tagihan</h3><p>Pilih transaksi untuk mencatat pembayaran.</p></div>
+        </div>
+
+        <div class="ticket-list">
+          ${pending.map(t => `
+            <div class="ticket-row">
+              <div>
+                <b>${esc(t.name)}</b>
+                <small>${esc(t.id)} · ${t.quantity} tiket</small>
+              </div>
+              <div style="text-align:right">
+                <b>${money(t.balance)}</b>
+                <small>${esc(t.status)}</small>
+                <button class="table-action" onclick="selectPaymentTransaction('${esc(t.id)}')">Pilih</button>
+                <button class="table-action" onclick="showPaymentHistory('${esc(t.id)}')">Riwayat</button>
+              </div>
+            </div>
+          `).join('') || '<div class="empty">Tidak ada sisa tagihan.</div>'}
+        </div>
+      </div>
+    </div>`;
+
+  $('paymentTransaction').addEventListener('change',() => {
+    updateSelectedTransactionInfo($('paymentTransaction').value);
+  });
+
+  $('paymentForm').addEventListener('submit',async e => {
+    e.preventDefault();
+
+    const f = new FormData(e.currentTarget);
+    const data = {
+      transactionId:f.get('transactionId'),
+      amount:Number(f.get('amount')),
+      kind:f.get('kind'),
+      method:f.get('method'),
+      reference:f.get('reference'),
+      note:f.get('note')
+    };
+
+    const btn = $('paymentBtn');
+    setBusy(btn,true);
+
+    try {
+      const r = await call('addPayment',state.token,data);
+      toast('Pembayaran tersimpan. Status: ' + r.status);
+      await renderPayments();
+    } catch(err) {
+      toast(err.message,true);
+    } finally {
+      setBusy(btn,false,'Simpan pembayaran');
+    }
+  });
+}
+
+function updateSelectedTransactionInfo(id) {
+  const el = $('paymentTransactionInfo');
+  if (!el) return;
+
+  const t = state.transactions.find(x => x.id === id);
+
+  if (!t) {
+    el.textContent = 'Pilih transaksi untuk melihat detail tagihan.';
+    return;
+  }
+
+  el.innerHTML = `
+    <b>${esc(t.name)}</b><br>
+    ID: ${esc(t.id)}<br>
+    Total tagihan: <b>${money(t.total)}</b><br>
+    Sudah dibayar: <b>${money(t.paid)}</b><br>
+    Sisa tagihan: <b>${money(t.balance)}</b><br>
+    Status: <b>${esc(t.status)}</b>`;
+}
+
+function selectPaymentTransaction(id) {
+  const select = $('paymentTransaction');
+  if (!select) return;
+
+  select.value = id;
+  updateSelectedTransactionInfo(id);
+
+  const form = $('paymentForm');
+  if (form) form.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+async function showPaymentHistory(transactionId) {
+  try {
+    const result = await call('getPaymentHistory',state.token,transactionId);
+    const history = Array.isArray(result)
+      ? result
+      : (Array.isArray(result?.payments) ? result.payments : []);
+
+    const rows = history.map(p => `
+      <tr>
+        <td>${esc(p.date || p.createdAt || p.timestamp || '—')}</td>
+        <td><b>${money(p.amount || 0)}</b></td>
+        <td>${esc(p.kind || p.type || '—')}</td>
+        <td>${esc(p.method || '—')}</td>
+        <td>${esc(p.reference || '—')}</td>
+      </tr>
+    `).join('');
+
+    openModal(`
+      <div class="modal-head">
+        <div><h3>Riwayat pembayaran</h3><div class="small muted">${esc(transactionId)}</div></div>
+        <button class="close" onclick="closeModal()">×</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tanggal</th><th>Nominal</th><th>Jenis</th><th>Metode</th><th>Referensi</th></tr>
+          </thead>
+          <tbody>
+            ${rows || '<tr><td colspan="5"><div class="empty">Belum ada riwayat pembayaran.</div></td></tr>'}
+          </tbody>
+        </table>
+      </div>
+    `);
+  } catch(e) {
+    toast('Gagal memuat riwayat: ' + e.message,true);
+  }
+}
+
+/* PROMO */
+
+async function renderPromos() {
+  if (!can(['SUPER_ADMIN','ADMIN','KEUANGAN'])) {
+    throw new Error('Role tidak memiliki akses melihat promo.');
+  }
+
+  const result = await call('listPromos',state.token);
+  const list = Array.isArray(result) ? result : [];
+  state.promos = list;
+
+  $('pageContent').innerHTML = `
+    <div class="page-head">
+      <div><h1>Promo Engine</h1><p>Kelola promo yang tersimpan di database. Perhitungan akhir tetap divalidasi backend.</p></div>
+      ${can(['SUPER_ADMIN']) ? '<button class="btn btn-primary" onclick="promoForm()">＋ Buat promo</button>' : ''}
+    </div>
+
+    <div class="notice">Promo yang ditambahkan di sini akan tersimpan pada sheet PROMO. Jenis promo yang didukung: FIXED_PER_TICKET, PERCENT, FIXED_TOTAL, dan BUY_X_GET_Y.</div>
+
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Promo</th><th>Jenis</th><th>Nilai</th><th>Kuota</th><th>Periode</th><th>Status</th>${can(['SUPER_ADMIN']) ? '<th></th>' : ''}</tr>
+          </thead>
+          <tbody>
+            ${list.map((p,i) => `
+              <tr>
+                <td><b>${esc(p.name)}</b><div class="small muted">${esc(p.code)}</div></td>
+                <td>${esc(p.type)}</td>
+                <td>${p.type === 'PERCENT' ? Number(p.value) + '%' : money(p.value)}</td>
+                <td>${p.quota ? `${p.used || 0}/${p.quota}` : 'Tidak dibatasi'}</td>
+                <td class="small">${esc(p.start || '—')}<br>${esc(p.end || '—')}</td>
+                <td><span class="status ${p.active ? 'aktif' : 'nonaktif'}">${p.active ? 'AKTIF' : 'NONAKTIF'}</span></td>
+                ${can(['SUPER_ADMIN']) ? `<td><button class="table-action" onclick="promoFormByIndex(${i})">Edit</button></td>` : ''}
+              </tr>
+            `).join('') || `<tr><td colspan="${can(['SUPER_ADMIN']) ? 7 : 6}"><div class="empty">Belum ada promo di database.</div></td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+function promoFormByIndex(i) {
+  promoForm(state.promos[i] || {});
+}
+
+function promoForm(p={}) {
+  if (!can(['SUPER_ADMIN'])) return;
+
+  openModal(`
+    <div class="modal-head"><h3>${p.code ? 'Edit promo' : 'Buat promo baru'}</h3><button class="close" onclick="closeModal()">×</button></div>
+
+    <form id="promoForm">
+      <div class="form-grid">
+        <div class="field"><label>Kode promo *</label><input name="code" required maxlength="30" value="${esc(p.code || '')}" ${p.code ? 'readonly' : ''}></div>
+        <div class="field"><label>Nama promo *</label><input name="name" required value="${esc(p.name || '')}"></div>
+
+        <div class="field">
+          <label>Jenis promo *</label>
+          <select name="type">
+            ${['FIXED_PER_TICKET','PERCENT','FIXED_TOTAL','BUY_X_GET_Y'].map(x => `<option value="${x}" ${p.type === x ? 'selected' : ''}>${x}</option>`).join('')}
+          </select>
+        </div>
+
+        <div class="field"><label>Nilai *</label><input name="value" type="number" min="0" required value="${Number(p.value) || 0}"></div>
+        <div class="field"><label>Minimal tiket</label><input name="minTickets" type="number" min="0" value="${Number(p.minTickets) || 0}"></div>
+        <div class="field"><label>Kuota (0 = tanpa batas)</label><input name="quota" type="number" min="0" value="${Number(p.quota) || 0}"></div>
+        <div class="field"><label>Mulai</label><input name="start" type="date" value="${dateInput(p.start)}"></div>
+        <div class="field"><label>Selesai</label><input name="end" type="date" value="${dateInput(p.end)}"></div>
+        <div class="field"><label>Prioritas</label><input name="priority" type="number" value="${Number(p.priority) || 0}"></div>
+        <div class="field">
+          <label>Status</label>
+          <select name="active">
+            <option value="true" ${p.active !== false ? 'selected' : ''}>Aktif</option>
+            <option value="false" ${p.active === false ? 'selected' : ''}>Nonaktif</option>
+          </select>
+        </div>
+        <div class="field span-2"><label>Catatan / ketentuan</label><textarea name="note">${esc(p.note || '')}</textarea></div>
+      </div>
+
+      <button class="btn btn-primary" id="savePromoBtn">Simpan promo</button>
+    </form>
+  `);
+
+  $('promoForm').addEventListener('submit',async e => {
+    e.preventDefault();
+
+    const f = new FormData(e.currentTarget);
+    const d = Object.fromEntries(f.entries());
+
+    d.value = Number(d.value);
+    d.minTickets = Number(d.minTickets);
+    d.quota = Number(d.quota);
+    d.priority = Number(d.priority);
+    d.active = d.active === 'true';
+
+    if (!d.code || !d.name || !Number.isFinite(d.value) || d.value < 0) {
+      toast('Periksa kembali data promo.',true);
+      return;
+    }
+
+    const btn = $('savePromoBtn');
+    setBusy(btn,true);
+
+    try {
+      const result = await call('savePromo',state.token,d);
+      if (result && result.success === false) {
+        throw new Error(result.message || 'Promo gagal disimpan.');
+      }
+
+      toast('Promo berhasil disimpan.');
+      closeModal();
+      await renderPromos();
+    } catch(err) {
+      toast(err.message,true);
+    } finally {
+      setBusy(btn,false,'Simpan promo');
+    }
+  });
+}
+
+function dateInput(v) {
+  if (!v) return '';
+
+  if (typeof v === 'string') {
+    const match = v.match(/^(\d{4}-\d{2}-\d{2})/);
+    if (match) return match[1];
+  }
+
+  const d = new Date(v);
+  if (Number.isNaN(d.getTime())) return String(v).slice(0,10);
+
+  return [
+    d.getFullYear(),
+    String(d.getMonth()+1).padStart(2,'0'),
+    String(d.getDate()).padStart(2,'0')
+  ].join('-');
+}
+
+/* PENGATURAN EVENT */
+
+async function renderSettings() {
+  const response = await call('getSettings',state.token);
+  const s = normalizeSettings(response);
+  state.settings = s;
+
+  const editable = can(['SUPER_ADMIN']);
+
+  $('pageContent').innerHTML = `
+    <div class="page-head">
+      <div><h1>Pengaturan event</h1><p>Harga, kuota, dan identitas acara Season 2.</p></div>
+    </div>
+
+    <div class="panel">
+      <div class="notice">${editable ? 'Perubahan pengaturan akan langsung disimpan ke database Season 2.' : 'Akun Anda hanya dapat melihat pengaturan event.'}</div>
+
+      <form id="settingsForm">
+        <div class="form-grid">
+          <div class="field"><label>Harga tiket (Rp)</label><input name="TICKET_PRICE" type="number" min="0" value="${Number(s.TICKET_PRICE)}" ${editable ? '' : 'disabled'}></div>
+          <div class="field"><label>Kuota tiket</label><input name="TICKET_QUOTA" type="number" min="0" value="${Number(s.TICKET_QUOTA)}" ${editable ? '' : 'disabled'}></div>
+          <div class="field"><label>Minimum DP (Rp)</label><input name="MIN_DP" type="number" min="0" value="${Number(s.MIN_DP)}" ${editable ? '' : 'disabled'}></div>
+          <div class="field"><label>Batas pendaftaran</label><input name="DEADLINE" value="${esc(s.DEADLINE || '')}" ${editable ? '' : 'disabled'}></div>
+          <div class="field"><label>Nama event</label><input name="EVENT_NAME" value="${esc(s.EVENT_NAME)}" ${editable ? '' : 'disabled'}></div>
+          <div class="field"><label>Tanggal event</label><input name="EVENT_DATE" value="${esc(s.EVENT_DATE || '')}" ${editable ? '' : 'disabled'}></div>
+          <div class="field span-2"><label>Lokasi event</label><input name="EVENT_LOCATION" value="${esc(s.EVENT_LOCATION)}" ${editable ? '' : 'disabled'}></div>
+        </div>
+
+        ${editable ? '<button class="btn btn-primary" id="saveSettingsBtn">Simpan pengaturan</button>' : ''}
+      </form>
+    </div>`;
+
+  if (editable) {
+    $('settingsForm').addEventListener('submit',async e => {
+      e.preventDefault();
+
+      const d = Object.fromEntries(new FormData(e.currentTarget).entries());
+      d.TICKET_PRICE = Number(d.TICKET_PRICE);
+      d.TICKET_QUOTA = Number(d.TICKET_QUOTA);
+      d.MIN_DP = Number(d.MIN_DP);
+
+      if (!Number.isFinite(d.TICKET_PRICE) || d.TICKET_PRICE < 0) {
+        toast('Harga tiket tidak valid.',true);
+        return;
+      }
+
+      const btn = $('saveSettingsBtn');
+      setBusy(btn,true);
+
+      try {
+        const result = await call('updateSettings',state.token,d);
+        if (result && result.success === false) {
+          throw new Error(result.message || 'Pengaturan gagal disimpan.');
+        }
+
+        state.settings = normalizeSettings(d);
+        toast('Pengaturan event berhasil disimpan.');
+        await renderSettings();
+      } catch(err) {
+        toast(err.message,true);
+      } finally {
+        setBusy(btn,false,'Simpan pengaturan');
+      }
+    });
+  }
+}
+
+/* ADMIN */
+
+async function renderAdmins() {
+  if (!can(['SUPER_ADMIN'])) {
+    throw new Error('Hanya SUPER ADMIN yang dapat mengelola akun admin.');
+  }
+
+  const list = await call('listAdmins',state.token);
+
+  $('pageContent').innerHTML = `
+    <div class="page-head">
+      <div><h1>Manajemen admin</h1><p>Atur akun petugas dan level akses.</p></div>
+      <button class="btn btn-primary" onclick="adminForm()">＋ Tambah admin</button>
+    </div>
+
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nama</th><th>Username</th><th>Role</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody>
+            ${list.map(a => `
+              <tr>
+                <td><b>${esc(a.name)}</b></td>
+                <td>${esc(a.username)}</td>
+                <td>${esc(a.role)}</td>
+                <td><span class="status ${a.active ? 'aktif' : 'nonaktif'}">${a.active ? 'AKTIF' : 'NONAKTIF'}</span></td>
+                <td>${a.role === 'SUPER_ADMIN' ? '—' : `<button class="table-action" onclick="toggleAdmin('${esc(a.id)}',${!a.active})">${a.active ? 'Nonaktifkan' : 'Aktifkan'}</button>`}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+function adminForm() {
+  openModal(`
+    <div class="modal-head"><h3>Tambah admin</h3><button class="close" onclick="closeModal()">×</button></div>
+
+    <form id="adminForm">
+      <div class="field"><label>Nama lengkap</label><input name="name" required></div>
+      <div class="field"><label>Username</label><input name="username" required minlength="3"></div>
+      <div class="field"><label>PIN (minimal 6 karakter)</label><input name="pin" type="password" required minlength="6"></div>
+      <div class="field">
+        <label>Role</label>
+        <select name="role">
+          <option>ADMIN</option>
+          <option>REGISTRASI</option>
+          <option>KEUANGAN</option>
+          <option>CHECKIN</option>
+        </select>
+      </div>
+      <button class="btn btn-primary">Buat akun</button>
+    </form>
+  `);
+
+  $('adminForm').addEventListener('submit',async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.currentTarget).entries());
+
+    try {
+      await call('createAdmin',state.token,d);
+      toast('Akun admin dibuat.');
+      closeModal();
+      await renderAdmins();
+    } catch(err) {
+      toast(err.message,true);
+    }
+  });
+}
+
+async function toggleAdmin(id,active) {
+  if (!confirm(`${active ? 'Aktifkan' : 'Nonaktifkan'} akun admin ini?`)) return;
+
+  try {
+    await call('setAdminActive',state.token,id,active);
+    toast('Status admin diperbarui.');
+    await renderAdmins();
+  } catch(e) {
+    toast(e.message,true);
+  }
+}
+
+/* MODAL */
+
+function openModal(html) {
+  $('modalRoot').innerHTML = `<div class="modal-back" onclick="if(event.target===this)closeModal()"><div class="modal">${html}</div></div>`;
+}
+
+function closeModal() {
+  $('modalRoot').innerHTML = '';
+}
+
+/* INVOICE JPG DAN E-TICKET JPG */
+
+function canvasBlob(canvas,quality) {
+  return new Promise(resolve => canvas.toBlob(resolve,'image/jpeg',quality));
+}
+
+function downloadBlob(blob,name) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url),1500);
+}
+
+function drawText(ctx,text,x,y,max=1000) {
+  ctx.fillText(String(text ?? ''),x,y,max);
+}
+
+async function downloadInvoiceJpg(transactionId) {
+  try {
+    const d = await call('getInvoice',state.token,transactionId);
+
+    const c = document.createElement('canvas');
+    c.width = 1600;
+    c.height = 1100;
+
+    const x = c.getContext('2d');
+
+    x.fillStyle = '#eaf5fa';
+    x.fillRect(0,0,c.width,c.height);
+
+    x.fillStyle = '#083b5b';
+    x.fillRect(0,0,1600,260);
+
+    x.fillStyle = '#e4b95e';
+    x.font = '800 28px Manrope, sans-serif';
+    drawText(x,'NGAEL SPORT',100,90);
+
+    x.fillStyle = '#fff';
+    x.font = '800 54px Manrope, sans-serif';
+    drawText(x,'INVOICE PEMESANAN',100,170);
+
+    x.fillStyle = '#d0e5ed';
+    x.font = '24px DM Sans, sans-serif';
+    drawText(x,'SEASON 2  •  BUKTI TAGIHAN RESMI',100,215);
+
+    x.fillStyle = '#fff';
+    roundRect(x,70,300,1460,700,28);
+    x.fill();
+
+    x.fillStyle = '#648092';
+    x.font = '22px DM Sans';
+    drawText(x,'ID INVOICE',120,375);
+
+    x.fillStyle = '#123449';
+    x.font = 'bold 30px DM Sans';
+    drawText(x,d.transactionId,120,420);
+    drawText(x,'TANGGAL: ' + (d.date || '—'),1100,420,360);
+
+    x.fillStyle = '#648092';
+    x.font = '20px DM Sans';
+    drawText(x,'PEMESAN',120,510);
+
+    x.fillStyle = '#123449';
+    x.font = 'bold 30px DM Sans';
+    drawText(x,d.name,120,555);
+
+    x.font = '22px DM Sans';
+    drawText(x,'WhatsApp: ' + d.phone,120,600);
+
+    x.strokeStyle = '#d5e7ef';
+    x.lineWidth = 2;
+    x.beginPath();
+    x.moveTo(120,650);
+    x.lineTo(1480,650);
+    x.stroke();
+
+    const rows = [
+      ['Jumlah tiket',d.quantity + ' tiket'],
+      ['Subtotal',money(d.subtotal)],
+      ['Diskon ' + (d.promo ? '(' + d.promo + ')' : ''),'- ' + money(d.discount)],
+      ['TOTAL TAGIHAN',money(d.total)],
+      ['Total dibayar',money(d.paid)],
+      ['Sisa tagihan',money(d.balance)]
+    ];
+
+    let y = 715;
+
+    rows.forEach((r,i) => {
+      x.fillStyle = i === 3 ? '#087f9c' : '#648092';
+      x.font = (i === 3 ? 'bold 28px' : '22px') + ' DM Sans';
+      drawText(x,r[0],120,y);
+
+      x.textAlign = 'right';
+      x.fillStyle = i === 3 ? '#087f9c' : '#123449';
+      x.font = (i === 3 ? 'bold 30px' : 'bold 24px') + ' DM Sans';
+      drawText(x,r[1],1470,y);
+      x.textAlign = 'left';
+
+      y += 58;
+    });
+
+    x.fillStyle = '#e4b95e';
+    x.fillRect(70,1030,1460,5);
+
+    x.fillStyle = '#648092';
+    x.font = '18px DM Sans';
+    drawText(x,'Invoice ini bukan tiket masuk. E-ticket individual diterbitkan setelah pembayaran LUNAS.',100,1070,1400);
+
+    const blob = await canvasBlob(c,.9);
+    if (!blob) throw Error('Gagal membuat JPG invoice.');
+
+    downloadBlob(blob,'Invoice-' + transactionId + '.jpg');
+  } catch(e) {
+    toast(e.message,true);
+  }
+}
+
+function roundRect(ctx,x,y,w,h,r) {
+  ctx.beginPath();
+  ctx.roundRect(x,y,w,h,r);
+}
+
+async function downloadTicketJpgs(transactionId) {
+  try {
+    const inv = await call('getInvoice',state.token,transactionId);
+
+    if (inv.status !== 'LUNAS') {
+      throw Error('E-ticket hanya tersedia setelah transaksi LUNAS.');
+    }
+
+    const tickets = await call('getTicketsForTransaction',state.token,transactionId);
+    const settings = normalizeSettings(await call('getSettings',state.token));
+
+    if (!tickets.length) throw Error('Tiket tidak ditemukan.');
+
+    for (const t of tickets) {
+      await makeTicketJpg(inv,t,settings);
+    }
+
+    toast(tickets.length + ' e-ticket JPG berhasil disiapkan.');
+  } catch(e) {
+    toast(e.message,true);
+  }
+}
+
+
+async function makeTicketJpg(inv, t, settings = {}) {
+  const W = 1080;
+  const H = 1350;
+  const MAX_SIZE = 2 * 1024 * 1024;
+
+  const participantName = String(inv?.name || "PESERTA");
+  const ticketNumber = String(t?.number || "-");
+  const ticketId = String(t?.ticketId || "-");
+  const qrValue = String(t?.qr || "");
+
+  if (!qrValue) throw new Error("Token QR tiket tidak ditemukan.");
+  if (typeof QRCode === "undefined") throw new Error("Library QRCode belum termuat.");
+
+  const holder = document.createElement("div");
+  holder.style.cssText = "position:fixed;left:-99999px;top:0;background:white;";
+  document.body.appendChild(holder);
+
+  try {
+    new QRCode(holder, {
+      text: qrValue,
+      width: 400,
+      height: 400,
+      correctLevel: QRCode.CorrectLevel.H
+    });
+
+    let qrCanvas = holder.querySelector("canvas");
+
+    if (!qrCanvas) {
+      const qrImage = holder.querySelector("img");
+      if (!qrImage) throw new Error("QR Code gagal dibuat.");
+
+      if (!qrImage.complete) {
+        await new Promise((resolve, reject) => {
+          qrImage.onload = resolve;
+          qrImage.onerror = reject;
+        });
+      }
+
+      qrCanvas = document.createElement("canvas");
+      qrCanvas.width = 400;
+      qrCanvas.height = 400;
+      qrCanvas.getContext("2d").drawImage(qrImage, 0, 0, 400, 400);
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+
+    const ctx = canvas.getContext("2d");
+
+    const navy = "#071b35";
+    const navyLight = "#102b4b";
+    const gold = "#e5bd65";
+    const white = "#ffffff";
+    const lightBlue = "#eaf2fa";
+    const mutedBlue = "#9eb8d2";
+
+    function drawText(text, x, y, size, weight = 600,
+      color = white, align = "left", font = "Inter") {
+      ctx.font = `${weight} ${size}px "${font}", Arial, sans-serif`;
+      ctx.fillStyle = color;
+      ctx.textAlign = align;
+      ctx.textBaseline = "middle";
+      ctx.fillText(String(text), x, y);
+    }
+
+    function roundedRect(x, y, w, h, r, color) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
+    // BACKGROUND
+    ctx.fillStyle = navy;
+    ctx.fillRect(0, 0, W, H);
+
+    // HEADER
+    const gradient = ctx.createLinearGradient(0, 0, W, 203);
+    gradient.addColorStop(0, "#06152c");
+    gradient.addColorStop(1, "#103b68");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, W, 203);
+
+    drawText("OFFICIAL PASS", W / 2, 43, 20, 800, gold, "center");
+    drawText("LOMBA MANCING BERSAMA", W / 2, 100, 34, 900, white, "center", "Montserrat");
+    drawText("KOMUNITAS NGAEL SPORT", W / 2, 145, 34, 900, white, "center", "Montserrat");
+    drawText("SEASON 2", W / 2, 181, 20, 700, gold, "center");
+
+    // IDENTITAS PESERTA
+    ctx.fillStyle = navyLight;
+    ctx.fillRect(0, 203, W, 202);
+
+    drawText("IDENTITAS PESERTA", 50, 235, 18, 700, mutedBlue);
+
+    ctx.save();
+    let nameSize = 36;
+    ctx.font = `800 ${nameSize}px "Montserrat", Arial, sans-serif`;
+
+    while (ctx.measureText(participantName).width > 970 && nameSize > 22) {
+      nameSize -= 2;
+      ctx.font = `800 ${nameSize}px "Montserrat", Arial, sans-serif`;
+    }
+
+    ctx.fillStyle = white;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(participantName, 50, 290);
+    ctx.restore();
+
+    drawText("NOMOR TIKET", 50, 345, 16, 500, mutedBlue);
+    drawText("ID TIKET", 550, 345, 16, 500, mutedBlue);
+    drawText(ticketNumber, 50, 377, 24, 800, white);
+    drawText(ticketId, 550, 377, 24, 800, white);
+
+    // TANGGAL DAN LOKASI
+    ctx.fillStyle = lightBlue;
+    ctx.fillRect(0, 405, W, 135);
+
+    drawText("TANGGAL PELAKSANAAN", 50, 449, 16, 700, "#56718e");
+    drawText("LOKASI ACARA", 490, 449, 16, 700, "#56718e");
+    drawText("24 Januari 2027", 50, 490, 21, 800, "#092442");
+
+    const locationText = "Pelabuhan BUMD Air Putih, Bengkalis";
+    ctx.save();
+    ctx.font = '800 20px "Inter", Arial, sans-serif';
+
+    if (ctx.measureText(locationText).width > 540) {
+      ctx.font = '800 17px "Inter", Arial, sans-serif';
+    }
+
+    ctx.fillStyle = "#092442";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(locationText, 490, 490);
+    ctx.restore();
+
+    // QR CODE
+    ctx.fillStyle = white;
+    ctx.fillRect(0, 540, W, 607);
+
+    drawText("SCAN QR CODE", W / 2, 582, 27, 800, "#092442", "center", "Montserrat");
+
+    roundedRect(325, 615, 430, 430, 24, gold);
+    roundedRect(335, 625, 410, 410, 18, white);
+
+    ctx.drawImage(qrCanvas, 350, 640, 380, 380);
+
+    drawText(
+      "Tunjukkan QR Code ini kepada panitia saat check-in.",
+      W / 2, 1090, 20, 600, "#45617d", "center"
+    );
+
+    // FOOTER
+    ctx.fillStyle = navy;
+    ctx.fillRect(0, 1147, W, 203);
+
+    drawText("KETENTUAN TIKET", 50, 1180, 19, 800, gold);
+
+    ctx.strokeStyle = "rgba(255,255,255,0.18)";
+    ctx.lineWidth = 2;
+
+    ctx.beginPath();
+    ctx.moveTo(50, 1209);
+    ctx.lineTo(1030, 1209);
+    ctx.stroke();
+
+    drawText(
+      "1 tiket berlaku untuk 1 joran dengan maksimal 2 mata kail.",
+      50, 1232, 17, 500, "#e5edf6"
+    );
+
+    ctx.beginPath();
+    ctx.moveTo(50, 1253);
+    ctx.lineTo(1030, 1253);
+    ctx.stroke();
+
+    drawText(
+      "Tiket wajib ditukarkan dengan stiker pancing panitia.",
+      50, 1274, 16, 500, "#e5edf6"
+    );
+
+    drawText(
+      "Stiker harus ditempelkan pada joran sebelum memasuki area lomba.",
+      50, 1297, 16, 500, "#e5edf6"
+    );
+
+    ctx.beginPath();
+    ctx.moveTo(50, 1318);
+    ctx.lineTo(1030, 1318);
+    ctx.stroke();
+
+    drawText(
+      "NGAEL SPORT  •  SEASON 2  •  OFFICIAL PASS",
+      W / 2, 1335, 13, 600, mutedBlue, "center"
+    );
+
+    // EXPORT JPG
+    function canvasToBlob(canvas, quality) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+          if (!blob) return reject(new Error("Gagal membuat JPG."));
+          resolve(blob);
+        }, "image/jpeg", quality);
+      });
+    }
+
+    let jpgBlob = null;
+
+    for (const quality of [0.92, 0.85, 0.78, 0.70, 0.62, 0.55, 0.48, 0.40]) {
+      jpgBlob = await canvasToBlob(canvas, quality);
+      if (jpgBlob.size <= MAX_SIZE) break;
+    }
+
+    if (!jpgBlob || jpgBlob.size > MAX_SIZE) {
+      throw new Error("Ukuran JPG melebihi batas 2 MB.");
+    }
+
+    // DOWNLOAD LANGSUNG
+    const url = URL.createObjectURL(jpgBlob);
+    const link = document.createElement("a");
+
+    const safeNumber = ticketNumber.replace(/[^a-zA-Z0-9_-]/g, "_");
+
+    link.href = url;
+    link.download = `E-TICKET-NGAEL-SPORT-${safeNumber}.jpg`;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+
+    return jpgBlob;
+
+  } finally {
+    holder.remove();
+  }
+}
+
+
+function wrapCanvasText(ctx,text,x,y,maxWidth,lineHeight) {
+  const words = String(text || '').split(' ');
+  let line = '';
+
+  for (const w of words) {
+    const test = line ? line + ' ' + w : w;
+
+    if (ctx.measureText(test).width > maxWidth && line) {
+      ctx.fillText(line,x,y);
+      line = w;
+      y += lineHeight;
+    } else {
+      line = test;
+    }
+  }
+
+  ctx.fillText(line,x,y);
+}
+if ('serviceWorker' in navigator) { window.addEventListener('load',() => navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('PWA service worker:',err))); }
+</script>
+</body>
+</html>

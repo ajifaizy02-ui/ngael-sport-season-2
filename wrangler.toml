@@ -1,0 +1,9 @@
+name = "ngael-sport-season2-pwa-api"
+main = "worker.js"
+compatibility_date = "2026-12-31"
+
+[vars]
+# Ganti dengan origin GitHub Pages, tanpa path.
+ALLOWED_ORIGIN = "https://USERNAME.github.io"
+
+# GAS_API_URL disimpan sebagai Worker Secret, bukan ditulis di file ini.
